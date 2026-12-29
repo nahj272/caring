@@ -81,10 +81,6 @@ const state = {
 const $list = document.getElementById("list");
 const $pagination = document.getElementById("pagination");
 const $empty = document.getElementById("emptyMsg");
-const $form = document.getElementById("searchForm");
-const $keyword = document.getElementById("keyword");
-const $checkIn = document.getElementById("checkIn");
-const $checkOut = document.getElementById("checkOut");
 
 const won = (n) => "₩" + n.toLocaleString("ko-KR");
 const krw = (n) => "KRW " + n.toLocaleString("ko-KR");
@@ -248,19 +244,16 @@ $list.addEventListener("click", (e) => {
 /* =========================================================
    검색
    ========================================================= */
-$checkIn.addEventListener("change", () => {
-  $checkOut.min = $checkIn.value;
+createSearchBar(document.getElementById("searchForm"), {
+  placeText: "어디로 갈까요",
+  startText: "체크인",
+  endText: "체크아웃",
+  placeRequired: false, // 비우면 전체 숙소
+  suggestions: ["제주시", "서귀포시", "애월", "중문", "성산"],
+  onSubmit: ({ place }) => searchStays(place),
 });
 
-$form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const keyword = $keyword.value.trim();
-
-  if ($checkIn.value && $checkOut.value && $checkOut.value <= $checkIn.value) {
-    alert("종료날짜는 시작날짜 이후로 선택해주세요.");
-    return;
-  }
-
+function searchStays(keyword) {
   // 키워드 필터 후 가격 낮은 순 정렬
   state.items = accommodations
     .filter(
@@ -272,7 +265,7 @@ $form.addEventListener("submit", (e) => {
   renderMarkers(state.items);
   goToPage(1, false);
   document.querySelector(".map-section").scrollIntoView({ behavior: "smooth" });
-});
+}
 
 /* ----- 초기 렌더 ----- */
 renderMarkers(state.items);

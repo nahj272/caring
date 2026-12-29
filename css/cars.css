@@ -18,71 +18,9 @@
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
 
-/* 대여 조건 검색 (비주얼 아래쪽에 걸쳐 올라감) */
-.rent-search {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    max-width: 1320px;
-    margin: -88px auto 0;
-    padding: 60px 70px;
-    background: #fff;
-    border-radius: 30px;
-}
-
-.rent-field {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    height: 54px;
-    padding: 0 16px;
-    background: #f1f5fb;
-    border-radius: 8px;
-    color: #555;
-}
-
-.rent-field svg {
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-}
-
-.rent-field input {
-    width: 100%;
-    border: none;
-    background: none;
-    font: inherit;
-    font-size: 16px;
-    outline: none;
-}
-
-.rent-field input::placeholder {
-    color: #c7cacf;
-}
-
-.rent-place {
-    flex: 1.3;
-}
-
-.rent-field:not(.rent-place) {
-    flex: 1;
-}
-
-.rent-submit {
-    flex-shrink: 0;
-    height: 56px;
-    padding: 0 36px;
-    margin-left: auto;
-    border-radius: 30px;
-    background: var(--blue);
-    color: #fff;
-    font-size: 19px;
-    font-weight: 700;
-}
-
 /* 필터 + 차량 목록 */
 .cars-body {
+    scroll-margin-top: -54px; /* 검색 후 내려올 때 위쪽 여백을 조금만 남김 */
     padding: 94px 0 140px;
 }
 
@@ -255,6 +193,13 @@
 /* 차량 목록 */
 .car-list-wrap {
     flex: 1;
+}
+
+/* 검색한 조건: 제주공항 · 2026.10.02 (금) ~ 2026.10.05 (월) · 3일 */
+.car-condition {
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 600;
 }
 
 .car-list {

@@ -6,6 +6,7 @@
     <title>돌하루팡 - 리뉴얼</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
     <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/search.css">
     <link rel="stylesheet" href="css/main.css">
 </head>
 
@@ -75,25 +76,11 @@
                         </button>
                     </div>
                 </div>
+            </div>
 
-                <!-- 대여 조건 검색 -->
-                <form class="main-search" id="mainSearch">
-                    <label class="search-field search-place">
-                    <img src="./images/main/pin_ser.png">
-                        <input type="text" id="searchPlace" placeholder="대여장소 검색">
-                    </label>
-                    <label class="search-field">
-                       <img src="./images/main/day_ser.png" class="date-icon" data-picker="startPicker" alt="대여 날짜 달력 열기">
-                        <input type="text" id="searchStart" placeholder="대여 날짜" readonly>
-                        <input type="date" id="startPicker" class="date-picker" tabindex="-1" aria-hidden="true">
-                    </label>
-                    <label class="search-field">
-                       <img src="./images/main/return_day.png" class="date-icon" data-picker="endPicker" alt="반납 날짜 달력 열기">
-                        <input type="text" id="searchEnd" placeholder="반납 날짜" readonly>
-                        <input type="date" id="endPicker" class="date-picker" tabindex="-1" aria-hidden="true">
-                    </label>
-                    <button type="submit" class="search-submit">최저가 가격비교 시작</button>
-                </form>
+            <!-- 대여 조건 검색: js/search.js가 채움 -->
+            <div class="search-wrap">
+                <form class="search-bar" id="mainSearch"></form>
             </div>
         </section>
 
@@ -190,6 +177,7 @@
     <!-- // [E] footer -->
      
     <script src="js/common.js"></script>
+    <script src="js/search.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

@@ -71,92 +71,11 @@ slider.addEventListener("mouseleave", () => {
 startSlide();
 
 /* ---------- 2. 대여 조건 검색 ---------- */
-const mainSearch = document.querySelector("#mainSearch");
-const searchPlace = document.querySelector("#searchPlace");
-const searchStart = document.querySelector("#searchStart");
-const searchEnd = document.querySelector("#searchEnd");
-const startPicker = document.querySelector("#startPicker");
-const endPicker = document.querySelector("#endPicker");
-
-// 오늘 날짜 yyyy-mm-dd
-function toDateString(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
-// 2026-10-02 → 2026.10.02 (금)
-function toDisplayDate(value) {
-  const [y, m, d] = value.split("-");
-  const week = "일월화수목금토"[new Date(y, m - 1, d).getDay()];
-  return `${y}.${m}.${d} (${week})`;
-}
-
-startPicker.min = toDateString(new Date());
-endPicker.min = startPicker.min;
-
-// 달력 아이콘이나 날짜 칸을 누르면 달력이 열림
-function openPicker(picker) {
-  if (picker.showPicker) {
-    picker.showPicker();
-  } else {
-    picker.focus(); // showPicker를 지원하지 않는 옛 브라우저
-    picker.click();
-  }
-}
-
-document.querySelectorAll(".date-icon").forEach((icon) => {
-  icon.addEventListener("click", (e) => {
-    e.preventDefault(); // label 기본 동작 막기 (두 번 열리지 않게)
-    openPicker(document.getElementById(icon.dataset.picker));
-  });
-});
-
-searchStart.addEventListener("click", () => openPicker(startPicker));
-searchEnd.addEventListener("click", () => openPicker(endPicker));
-
-// 대여 날짜를 고르면 칸에 표시 + 반납 날짜는 그 이후만
-startPicker.addEventListener("change", () => {
-  searchStart.value = startPicker.value ? toDisplayDate(startPicker.value) : "";
-  endPicker.min = startPicker.value || startPicker.min;
-  if (endPicker.value && endPicker.value < startPicker.value) {
-    endPicker.value = "";
-    searchEnd.value = "";
-  }
-});
-
-endPicker.addEventListener("change", () => {
-  searchEnd.value = endPicker.value ? toDisplayDate(endPicker.value) : "";
-});
-
-mainSearch.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const fields = [searchPlace, searchStart, searchEnd];
-  let firstEmpty = null;
-
-  fields.forEach((input) => {
-    const empty = !input.value.trim();
-    input.closest(".search-field").classList.toggle("is-error", empty);
-    if (empty && !firstEmpty) firstEmpty = input;
-  });
-
-  if (firstEmpty) {
-    firstEmpty.focus();
-    return;
-  }
-
-  const params = new URLSearchParams({
-    place: searchPlace.value.trim(),
-    start: startPicker.value,
-    end: endPicker.value,
-  });
-  location.href = `cars.html?${params}`;
-});
-
-mainSearch.addEventListener("input", (e) => {
-  e.target.closest(".search-field").classList.remove("is-error");
+// 고른 조건을 주소에 담아 렌트카 페이지로 보냄 (cars.js가 받아서 채움)
+createSearchBar(document.querySelector("#mainSearch"), {
+  onSubmit: (values) => {
+    location.href = `cars.html?${new URLSearchParams(values)}`;
+  },
 });
 
 /* ---------- 3. 제주 날씨 ---------- */

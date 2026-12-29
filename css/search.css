@@ -1,0 +1,137 @@
+/* 공통 검색창 (메인, 렌트카, 최저가 숙소) - 내용은 js/search.js가 채움 */
+.search-wrap {
+    position: relative;
+    z-index: 10;
+    max-width: 1480px; /* 검색창 1440 + 좌우 여백 20씩 */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 상단 사진에 걸쳐 올라가는 위치 (렌트카, 최저가 숙소) */
+.search-wrap.is-overlap {
+    margin-top: -88px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    min-height: 170px;
+    padding: 56px 66px 56px 74px;
+    background: #fff;
+    border-radius: 30px;
+    font-family: "Pretendard", sans-serif;
+}
+
+.search-field {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    height: 54px;
+    padding: 0 14px;
+    background: #f1f5fb;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.search-place {
+    flex: 1.4;
+    cursor: text;
+}
+
+.search-field input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 18px;
+    color: var(--text);
+    outline: none;
+}
+
+.search-field input[readonly] {
+    cursor: pointer;
+}
+
+.search-field input::placeholder {
+    color: var(--text-sub);
+    opacity: 1;
+}
+
+.search-field:focus-within {
+    box-shadow: 0 0 0 2px var(--blue) inset;
+}
+
+.search-field.is-error {
+    box-shadow: 0 0 0 2px #ff4d4f inset;
+}
+
+/* 실제 달력용 input은 안 보이게 아이콘 자리에 숨겨둠 (달력이 아이콘 근처에 뜸) */
+.search-field .date-picker {
+    position: absolute;
+    left: 14px;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.search-submit {
+    flex-shrink: 0;
+    height: 58px;
+    padding: 0 36px;
+    margin-left: 28px;
+    border-radius: 30px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.search-submit:hover {
+    background: #0062d9;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1280px) {
+    .search-bar {
+        gap: 20px;
+        padding: 40px;
+    }
+
+    .search-submit {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 1024px) {
+    .search-bar {
+        flex-wrap: wrap;
+    }
+
+    .search-place {
+        flex-basis: 100%;
+    }
+
+    .search-submit {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .search-bar {
+        padding: 24px;
+        border-radius: 20px;
+    }
+
+    .search-field {
+        flex-basis: 100%;
+    }
+}

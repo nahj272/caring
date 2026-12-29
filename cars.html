@@ -6,6 +6,7 @@
     <title>돌하루팡 - 렌트카</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
     <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/search.css">
     <link rel="stylesheet" href="css/cars.css">
 </head>
 
@@ -61,23 +62,9 @@
             <h1>렌트카 예약</h1>
         </section>
 
-        <!-- 대여 조건 검색 -->
-        <div class="inner">
-            <form class="rent-search" id="rentSearch">
-                <label class="rent-field rent-place">
-                    <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                    <input type="text" placeholder="대여장소 검색">
-                </label>
-                <label class="rent-field">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-                    <input type="text" placeholder="대여 날짜" onfocus="this.type='date'">
-                </label>
-                <label class="rent-field">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-                    <input type="text" placeholder="반납 날짜" onfocus="this.type='date'">
-                </label>
-                <button type="submit" class="rent-submit">최저가 가격비교 시작</button>
-            </form>
+        <!-- 대여 조건 검색: js/search.js가 채움 -->
+        <div class="search-wrap is-overlap">
+            <form class="search-bar" id="rentSearch"></form>
         </div>
 
         <section class="cars-body">
@@ -155,6 +142,7 @@
 
                 <!-- 차량 목록: js/cars.js가 cars-data.js의 cars 배열로 채움 -->
                 <div class="car-list-wrap">
+                    <p class="car-condition" id="carCondition" aria-live="polite" hidden></p>
                     <ul class="car-list" id="carList"></ul>
                     <p class="car-empty" id="carEmpty" hidden>조건에 맞는 차량이 없어요. 필터를 바꿔 보세요.</p>
                 </div>
@@ -231,6 +219,7 @@
     <!-- // [E] footer -->
 
     <script src="js/cars-data.js"></script>
+    <script src="js/search.js"></script>
     <script src="js/cars.js"></script>
 </body>
 </html>

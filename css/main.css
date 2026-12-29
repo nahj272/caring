@@ -13,16 +13,22 @@
 .main-visual {
     /* 위쪽은 연한 파랑, 검색 박스 중간쯤부터 기본 배경 */
     background: linear-gradient(var(--visual-bg) 0 calc(100% - 112px), transparent 0);
-    padding-top: 80px;
+    padding-top: 40px;
 }
 .main-visual .inner { 
     padding: 0;
 }
+
+.main-visual .search-wrap {
+    margin-top: 48px;
+}
+
 /* 슬라이더 */
 .slider {
     position: relative;
-    /* 슬라이드 1100 x 500 (이미지 2200 x 1000), 가운데 정렬 */
-    max-width: 1100px;
+    /* 슬라이드 1280 x 582 (이미지 2200 x 1000), 가운데 정렬 */
+    width: calc(100% - 40px);
+    max-width: 1280px;
     margin: 0 auto;
     aspect-ratio: 1100 / 500;
     border-radius: 30px;
@@ -88,7 +94,8 @@
     /* 슬라이드 오른쪽 끝에 버튼 맞춤 */
     display: flex;
     justify-content: flex-end;
-    max-width: 1100px;
+    width: calc(100% - 40px);
+    max-width: 1280px;
     margin: 0 auto;
     padding: 10px 17px 0;
 }
@@ -115,109 +122,6 @@
 
 .slider-btn img {
     display: block;
-}
-
-/* 대여 조건 검색 */
-.main-search {
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    max-width: 1440px;
-    margin: 104px auto 0;
-    padding: 56px 66px 56px 74px;
-    background: #fff;
-    border-radius: 30px;
-}
-
-.search-field {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    height: 54px;
-    padding: 0 14px;
-    background: #f1f5fb;
-    border-radius: 8px;
-    color: #444;
-    cursor: text;
-}
-
-.search-field svg {
-    flex-shrink: 0;
-    width: 26px;
-    height: 26px;
-}
-
-.search-field input {
-    width: 100%;
-    border: none;
-    background: none;
-    font: inherit;
-    font-size: 18px;
-    color: var(--text);
-    outline: none;
-}
-
-/* 날짜: 아이콘만 눌러서 달력 열기 */
-.search-field {
-    position: relative;
-}
-
-.date-icon {
-    cursor: pointer;
-}
-
-.search-field input[readonly] {
-    cursor: default;
-}
-
-/* 실제 달력용 input은 안 보이게 아이콘 자리에 숨겨둠 (달력이 아이콘 근처에 뜸) */
-.search-field .date-picker {
-    position: absolute;
-    left: 14px;
-    bottom: 0;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    border: 0;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.search-field input::placeholder {
-    color: #c3c7cd;
-}
-
-.search-field:focus-within {
-    box-shadow: 0 0 0 2px var(--blue) inset;
-}
-
-.search-place {
-    flex: 1.4;
-}
-
-.search-field:not(.search-place) {
-    flex: 1;
-}
-
-.search-field.is-error {
-    box-shadow: 0 0 0 2px #ff4d4f inset;
-}
-
-.search-submit {
-    flex-shrink: 0;
-    height: 58px;
-    padding: 0 36px;
-    margin-left: 28px;
-    border-radius: 30px;
-    background: var(--blue);
-    color: #fff;
-    font-size: 20px;
-    font-weight: 700;
-    transition: background 0.2s;
-}
-
-.search-submit:hover {
-    background: #0062d9;
 }
 
 /* ---------- 날씨 ---------- */
@@ -449,15 +353,6 @@
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1280px) {
-    .main-search {
-        gap: 20px;
-        padding: 40px;
-    }
-
-    .search-submit {
-        margin-left: 0;
-    }
-
     .weather-week {
         gap: 18px;
     }
@@ -469,19 +364,6 @@
 }
 
 @media (max-width: 1024px) {
-    .main-search {
-        flex-wrap: wrap;
-        margin-top: 60px;
-    }
-
-    .search-place {
-        flex-basis: 100%;
-    }
-
-    .search-submit {
-        width: 100%;
-    }
-
     .main-visual {
         background: linear-gradient(var(--visual-bg) 0 calc(100% - 140px), transparent 0);
     }
@@ -524,15 +406,6 @@
 
     .slider-ctrl {
         padding: 12px 8px 0;
-    }
-
-    .main-search {
-        padding: 24px;
-        border-radius: 20px;
-    }
-
-    .search-field {
-        flex-basis: 100%;
     }
 
     .booking-count {
