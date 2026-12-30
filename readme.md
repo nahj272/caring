@@ -10,9 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nahj272.github.io/caring/">배포 사이트</a> ·
-  <a href="https://github.com/114soyeon/caring">팀 저장소</a> ·
-  <a href="https://www.dolharupang.com/cars">원본 사이트</a>
+  <a href="https://nahj272.github.io/caring/">배포 사이트</a>
 </p>
 
 <p align="center">
